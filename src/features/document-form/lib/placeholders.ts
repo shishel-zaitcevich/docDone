@@ -65,14 +65,11 @@ export const buildTemplateData = (v: FormValues): Record<string, string> => {
     ПАТЕНТ_ДЕЙСТВУЕТ_С: v.patentValidFrom,
     ПАТЕНТ_ДЕЙСТВУЕТ_ПО: v.patentValidTo,
     ПАТЕНТ_ДЕЯТЕЛЬНОСТЬ: v.patentActivity,
-    // ПАТЕНТ_ТЕРРИТОРИЯ: v.patentTerritory,
 
     ДОГОВОР_НОМЕР: v.contractNumber,
     ДОГОВОР_ДАТА: v.contractDate,
     ДОГОВОР_ДАТА_ДЛИННАЯ: formatLong(v.contractDate),
     ДОГОВОР_НАЧАЛО: v.contractStartDate,
     ДОГОВОР_КОНЕЦ: v.contractEndDate,
-    // ДОГОВОР_СУММА: v.contractAmount,
-    // АДРЕС_ОБЪЕКТА: v.workAddress,
   }
 }
