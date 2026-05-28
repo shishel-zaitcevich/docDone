@@ -1,0 +1,166 @@
+.wrapper {
+  background: var(--color-surface);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition);
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.dropZone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--color-surface-2);
+
+  &:hover,
+  &.dragOver {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+}
+
+.dropIcon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.dropText {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.dropHint {
+  font-size: 12px;
+  color: var(--color-text-placeholder);
+  margin-top: 4px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+
+  &.done {
+    border-color: var(--color-success);
+  }
+  &.loading {
+    border-color: var(--color-primary);
+  }
+  &.failed {
+    border-color: var(--color-danger);
+  }
+}
+
+.fileIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.fileName {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fileStatus {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+.statusDone {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.statusError {
+  color: var(--color-danger);
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: color var(--transition);
+  &:hover {
+    color: var(--color-danger);
+  }
+}
+
+.processBtn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+  &:disabled {
+    background: var(--color-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.filledBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: var(--color-success-light);
+  color: var(--color-success);
+  border: 1.5px solid var(--color-success);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
