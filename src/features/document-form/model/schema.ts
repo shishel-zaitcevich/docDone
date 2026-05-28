@@ -58,11 +58,6 @@ export const formSchema = z.object({
   contractDate: date('Дата договора'),
   contractStartDate: date('Дата начала работ'),
   contractEndDate: date('Дата окончания работ'),
-  // contractAmount: z
-  //   .string()
-  //   .min(1, 'Стоимость обязательна')
-  //   .regex(/^\d+([.,]\d{1,2})?$/, 'Стоимость: число'),
-  // workAddress: z.string().min(1, 'Адрес объекта обязателен'),
 })
 
 export type FormValues = z.infer<typeof formSchema>
