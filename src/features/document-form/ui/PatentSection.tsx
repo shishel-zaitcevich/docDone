@@ -32,14 +32,14 @@ export default function PatentSection({ register, errors }: Props) {
         error={errors.patentIssuedDate?.message}
         {...register('patentIssuedDate')}
       />
-      <Field
+      {/* <Field
         label="Действует с"
         required
         placeholder="01.01.2024"
         hint="ДД.ММ.ГГГГ"
         error={errors.patentValidFrom?.message}
         {...register('patentValidFrom')}
-      />
+      /> */}
       <Field
         label="Действует по"
         required

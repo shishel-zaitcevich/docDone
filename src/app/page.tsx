@@ -11,8 +11,10 @@ import {
   IdentifiersSection,
   PatentSection,
   ContractSection,
+  InsuranceSection,
   generateDocuments,
   formSchema,
+  useAutoFill,
 } from '@/features/document-form'
 import type { FormValues, DocEntry, GenerateResult } from '@/features/document-form'
 import styles from './page.module.scss'
@@ -27,11 +29,14 @@ export default function HomePage() {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { patentSeries: '78', citizenship: '', passportIssuedCountry: '' },
   })
+
+  useAutoFill({ watch, setValue })
 
   const onSubmit = async (values: FormValues) => {
     const files = docs.filter((d) => d.file !== null).map((d) => d.file!)
@@ -72,16 +77,12 @@ export default function HomePage() {
 
         <DocumentUploader docs={docs} onChange={setDocs} />
 
-        {/* <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate> */}
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit(onSubmit, (errors) => console.log('VALIDATION ERRORS:', errors))}
-          noValidate
-        >
+        <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
           <PersonalSection register={register} errors={errors} />
           <PassportSection register={register} errors={errors} />
           <IdentifiersSection register={register} errors={errors} />
           <PatentSection register={register} errors={errors} />
+          <InsuranceSection register={register} errors={errors} />
           <ContractSection register={register} errors={errors} />
 
           {result && (
